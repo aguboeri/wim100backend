@@ -54,16 +54,40 @@ Son las mismas que usa la app, porque viajan como texto en el JSON.
 
 ## Cómo ejecutar
 
-1. Tener **MySQL 8** corriendo. No hace falta crear la base: se crea sola.
-2. En `src/main/resources/application.properties`, poner el usuario y la
-   contraseña de tu MySQL.
-3. Ejecutar `Wim100BackendApplication` desde IntelliJ, o bien:
+1. Levantar **MySQL 8**. No hace falta crear la base ni las tablas: Hibernate
+   las crea solas. Con Docker:
 
-```
-mvnw spring-boot:run
-```
+   ```
+   docker run --name wim100-mysql -e MYSQL_ROOT_PASSWORD=wim2026 \
+       -p 3307:3306 -d mysql:8
+   ```
 
-4. El servidor queda en `http://localhost:8080`.
+   Esperar a que `docker logs wim100-mysql` diga `ready for connections`.
+
+2. Si usas otro MySQL, ajustar el puerto, el usuario y la contraseña en
+   `src/main/resources/application.properties`.
+
+3. Abrir el `pom.xml` con IntelliJ (*Open as Project*) y ejecutar
+   `Wim100BackendApplication`.
+
+4. El servidor queda en `http://localhost:8090`. Al arrancar imprime:
+
+   ```
+   Tomcat started on port 8090
+   Usuarios de prueba creados: evaluadora / direccion (clave wim2026)
+   Postulantes de prueba cargadas: 6
+   ```
+
+La contraseña está en texto plano en `application.properties` porque es un
+contenedor local de desarrollo, desechable. En un despliegue real iría en una
+variable de entorno.
+
+## Quién lo consume
+
+La aplicación Android <https://github.com/aguboeri/WIM100V2> llama a estos
+endpoints con Retrofit. Desde el emulador la URL base es
+`http://10.0.2.2:8090/`, porque `10.0.2.2` es la dirección con que el emulador
+alcanza el `localhost` del PC.
 
 ## Datos de prueba
 
@@ -78,10 +102,10 @@ dos usuarios:
 ## Probar con Postman
 
 ```
-POST http://localhost:8080/api/auth/login
+POST http://localhost:8090/api/auth/login
 { "usuario": "evaluadora", "clave": "wim2026" }
 
-POST http://localhost:8080/api/postulantes
+POST http://localhost:8090/api/postulantes
 {
   "nombre": "Ana Perez",
   "correo": "ana.perez@ejemplo.cl",
