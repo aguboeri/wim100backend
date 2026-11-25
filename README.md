@@ -99,4 +99,4 @@ POST http://localhost:8080/api/postulantes
 | Nombre | GitHub |
 |---|---|
 | Agustín Boeri | aguboeri |
-| _(completar)_ | _(completar)_ |
+| Danae Aliante | danaealiante |
