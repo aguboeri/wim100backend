@@ -111,4 +111,25 @@ public class CargaDatosDemo implements CommandLineRunner {
         postulantes.save(crear(
                 "Florencia Paredes", "florencia.paredes@example.com", "+56 9 7531 8642",
                 "Gobernanza y riesgo", 3,
-                "
+                "Evalua riesgos tecnologicos, controles de cumplimiento y planes de mejora en escenarios simulados.",
+                "https://www.linkedin.com/in/florencia-paredes-ficticia", EtapaPostulacion.RECIBIDA));
+
+        System.out.println("Postulantes de prueba cargadas: " + postulantes.count());
+    }
+
+    private Postulante crear(String nombre, String correo, String telefono, String especialidad,
+                             int anios, String sintesis, String perfilWeb, EtapaPostulacion etapa) {
+        Postulante p = new Postulante();
+        p.setNombre(nombre);
+        p.setCorreo(correo);
+        p.setTelefono(telefono);
+        p.setEspecialidad(especialidad);
+        p.setAniosTrayectoria(anios);
+        p.setSintesis(sintesis);
+        p.setPerfilWeb(perfilWeb);
+        p.setEtapa(etapa);
+        p.setRegistradaEn(System.currentTimeMillis());
+        p.setRegistradaPor("Equipo WIM");
+        return p;
+    }
+}
