@@ -96,22 +96,19 @@ public class CargaDatosDemo implements CommandLineRunner {
                 "Disena campanas internas de concientizacion y mide su impacto con simulaciones de phishing.",
                 "https://www.linkedin.com/in/martina-vega-ficticia", EtapaPostulacion.RECIBIDA));
 
-        System.out.println("Postulantes de prueba cargadas: " + postulantes.count());
-    }
+        postulantes.save(crear(
+                "Isidora Mella", "isidora.mella@ejemplo.cl", "+56 9 1357 2468",
+                "Analisis forense", 5,
+                "Especialista en analisis forense de equipos y reconstruccion de incidentes de seguridad.",
+                "https://www.linkedin.com/in/isidora-mella-ficticia", EtapaPostulacion.RECIBIDA));
 
-    private Postulante crear(String nombre, String correo, String telefono, String especialidad,
-                             int anios, String sintesis, String perfilWeb, EtapaPostulacion etapa) {
-        Postulante p = new Postulante();
-        p.setNombre(nombre);
-        p.setCorreo(correo);
-        p.setTelefono(telefono);
-        p.setEspecialidad(especialidad);
-        p.setAniosTrayectoria(anios);
-        p.setSintesis(sintesis);
-        p.setPerfilWeb(perfilWeb);
-        p.setEtapa(etapa);
-        p.setRegistradaEn(System.currentTimeMillis());
-        p.setRegistradaPor("Equipo WIM");
-        return p;
-    }
-}
+        postulantes.save(crear(
+                "Emilia Salinas", "emilia.salinas@test.cl", "+56 9 8642 1357",
+                "Seguridad en la nube", 8,
+                "Disena controles de acceso, monitoreo de recursos y politicas preventivas en plataformas de nube.",
+                "https://www.linkedin.com/in/emilia-salinas-ficticia", EtapaPostulacion.EN_REVISION));
+
+        postulantes.save(crear(
+                "Florencia Paredes", "florencia.paredes@example.com", "+56 9 7531 8642",
+                "Gobernanza y riesgo", 3,
+                "
